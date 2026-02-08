@@ -68,7 +68,7 @@ const Particles = ({ mouseRef }: { mouseRef: React.MutableRefObject<{ x: number;
     colors[i3 + 2] = 0.4 + Math.random() * 0.2;
   }
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     if (materialRef.current) {
       materialRef.current.uniforms.time.value += delta;
       materialRef.current.uniforms.mouseX.value = mouseRef.current.x;
@@ -83,18 +83,21 @@ const Particles = ({ mouseRef }: { mouseRef: React.MutableRefObject<{ x: number;
           count={count}
           array={positions}
           itemSize={3}
+          args={[positions, 3]}
         />
         <bufferAttribute
           attach="attributes-color"
           count={count}
           array={colors}
           itemSize={3}
+          args={[colors, 3]}
         />
         <bufferAttribute
           attach="attributes-size"
           count={count}
           array={new Float32Array(count).fill(1.0)}
           itemSize={1}
+          args={[new Float32Array(count).fill(1.0), 1]}
         />
       </bufferGeometry>
       <shaderMaterial
